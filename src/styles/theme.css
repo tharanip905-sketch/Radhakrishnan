@@ -1,0 +1,43 @@
+:root {
+  /* Core Palette */
+  --bg-deep: #080808;
+  --bg-surface: #0e0e12;
+  --bg-elevated: rgba(18, 18, 24, 0.72);
+  --bg-glass: rgba(14, 14, 20, 0.65);
+
+  /* Brand Accents */
+  --crimson-dark: #8b0000;
+  --crimson-accent: #dc143c;
+  --electric-blue: #176bff;
+  --secondary-blue: #00a6ff;
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Borders & Glows */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-red: rgba(220, 20, 60, 0.42);
+  --border-blue: rgba(23, 107, 255, 0.42);
+  --glow-red: 0 0 28px rgba(220, 20, 60, 0.28);
+  --glow-blue: 0 0 28px rgba(23, 107, 255, 0.28);
+  --glow-dual: 0 0 36px rgba(220, 20, 60, 0.2), 0 0 42px rgba(23, 107, 255, 0.18);
+
+  /* Gradients */
+  --grad-crimson-blue: linear-gradient(135deg, #dc143c 0%, #8b0000 35%, #176bff 75%, #00a6ff 100%);
+  --grad-accent: linear-gradient(90deg, #dc143c 0%, #176bff 55%, #00a6ff 100%);
+  --grad-text: linear-gradient(120deg, #ffffff 0%, #ff4d6d 42%, #00a6ff 100%);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --nav-height: 76px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}

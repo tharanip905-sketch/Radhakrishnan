@@ -1,0 +1,104 @@
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 45%, #120912 0%, #080808 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.loader-emblem {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.4rem;
+}
+
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.loader-ring-red {
+  border-top-color: var(--crimson-accent);
+  border-left-color: rgba(220, 20, 60, 0.35);
+  box-shadow: 0 0 22px rgba(220, 20, 60, 0.35);
+  animation: spinRing 1.3s linear infinite;
+}
+
+.loader-ring-blue {
+  inset: 8px;
+  border-bottom-color: var(--secondary-blue);
+  border-right-color: rgba(23, 107, 255, 0.45);
+  box-shadow: 0 0 20px rgba(0, 166, 255, 0.3);
+  animation: spinRingReverse 1.6s linear infinite;
+}
+
+.loader-initials {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.loader-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.loader-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-bottom: 1.35rem;
+}
+
+.loader-bar-track {
+  width: 220px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background: var(--grad-accent);
+  box-shadow: 0 0 14px rgba(0, 166, 255, 0.65);
+  border-radius: 999px;
+}
+
+@keyframes spinRing {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinRingReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}

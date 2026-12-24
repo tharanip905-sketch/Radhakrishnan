@@ -1,0 +1,121 @@
+import { useState, useEffect, useCallback } from 'react';
+import { navLinks, personalInfo } from './data/portfolioData';
+import LoadingScreen from './components/LoadingScreen';
+import ParticleBackground from './components/ParticleBackground';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Experience from './components/Experience';
+import Education from './components/Education';
+import Certifications from './components/Certifications';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import BackToTop from './components/BackToTop';
+import ResumeModal from './components/ResumeModal';
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+  const [activeSection, setActiveSection] = useState('home');
+  const [resumeModalOpen, setResumeModalOpen] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 950);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = navLinks.map((link) => link.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -45% 0px',
+        threshold: [0.1, 0.3, 0.6],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    const handleScrollBottom = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+      if (nearBottom) {
+        setActiveSection('contact');
+      } else if (window.scrollY < 120) {
+        setActiveSection('home');
+      }
+    };
+
+    window.addEventListener('scroll', handleScrollBottom, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScrollBottom);
+    };
+  }, []);
+
+  const handleDownloadResume = useCallback(async () => {
+    try {
+      const response = await fetch(personalInfo.resumePath, { method: 'HEAD' });
+      const contentType = response.headers.get('content-type') || '';
+      if (response.ok && contentType.toLowerCase().includes('pdf')) {
+        const link = document.createElement('a');
+        link.href = personalInfo.resumePath;
+        link.download = 'Radhakrishnan_V_Resume.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        return;
+      }
+    } catch {
+      // Fall through to modal if PDF is not yet supplied
+    }
+    setResumeModalOpen(true);
+  }, []);
+
+  return (
+    <>
+      <LoadingScreen isVisible={loading} />
+
+      <div className="ambient-backdrop" aria-hidden="true">
+        <div className="ambient-orb ambient-orb-red" />
+        <div className="ambient-orb ambient-orb-blue" />
+        <div className="ambient-grid" />
+      </div>
+
+      <ParticleBackground />
+
+      <Navbar activeSection={activeSection} onDownloadResume={handleDownloadResume} />
+
+      <main>
+        <Hero onDownloadResume={handleDownloadResume} />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Education />
+        <Certifications />
+        <Contact />
+      </main>
+
+      <Footer />
+      <BackToTop />
+      <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
+    </>
+  );
+}

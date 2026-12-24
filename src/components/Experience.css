@@ -1,0 +1,141 @@
+.timeline-wrapper {
+  position: relative;
+  padding-left: 3.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.timeline-rail {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 19px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--crimson-accent), var(--electric-blue), transparent);
+  box-shadow: 0 0 12px rgba(220, 20, 60, 0.45);
+}
+
+.timeline-entry {
+  position: relative;
+}
+
+.timeline-node {
+  position: absolute;
+  left: -3.1rem;
+  top: 1.45rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.node-crimson {
+  background: linear-gradient(135deg, rgba(220, 20, 60, 0.3), rgba(139, 0, 0, 0.45));
+  border: 1px solid var(--crimson-accent);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(220, 20, 60, 0.45);
+}
+
+.timeline-card {
+  padding: 2rem;
+}
+
+.timeline-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exp-role {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.exp-company {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--secondary-blue);
+}
+
+.exp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.exp-date-badge,
+.exp-project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.exp-date-badge {
+  background: rgba(220, 20, 60, 0.14);
+  border: 1px solid rgba(220, 20, 60, 0.38);
+  color: #fda4af;
+}
+
+.exp-project-badge {
+  background: rgba(23, 107, 255, 0.14);
+  border: 1px solid rgba(0, 166, 255, 0.38);
+  color: #93c5fd;
+}
+
+.exp-responsibilities {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.exp-resp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.exp-resp-icon {
+  color: var(--crimson-accent);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .timeline-wrapper {
+    padding-left: 2.5rem;
+  }
+
+  .timeline-rail {
+    left: 15px;
+  }
+
+  .timeline-node {
+    left: -2.5rem;
+    width: 32px;
+    height: 32px;
+  }
+
+  .timeline-card {
+    padding: 1.45rem;
+  }
+}

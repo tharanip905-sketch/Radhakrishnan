@@ -1,0 +1,87 @@
+import { motion } from 'framer-motion';
+import { Code2, BrainCircuit, Globe, Wrench, Users } from 'lucide-react';
+import { skillsData } from '../data/portfolioData';
+import './Skills.css';
+
+const categoryIcons = {
+  programming: Code2,
+  'ml-ds': BrainCircuit,
+  web: Globe,
+  tools: Wrench,
+  'soft-skills': Users,
+};
+
+export default function Skills() {
+  return (
+    <section id="skills" className="section">
+      <div className="container">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+        >
+          <span className="section-kicker">Technical Stack</span>
+          <h2 className="section-title">
+            Skills &amp; <span className="gradient-text">Core Capabilities</span>
+          </h2>
+          <p className="section-subtitle">{skillsData.intro}</p>
+        </motion.div>
+
+        <div className="skills-grid">
+          {skillsData.categories.map((category, catIdx) => {
+            const Icon = categoryIcons[category.id] || Code2;
+            const isWide = category.id === 'ml-ds' || category.id === 'soft-skills';
+
+            return (
+              <motion.article
+                key={category.id}
+                className={`glass-card skill-category-card ${isWide ? 'skill-card-wide' : ''} skill-accent-${category.accent}`}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ delay: catIdx * 0.08, duration: 0.5 }}
+              >
+                <div className="skill-card-header">
+                  <div className={`skill-cat-icon icon-${category.accent}`}>
+                    <Icon size={21} />
+                  </div>
+                  <div>
+                    <span className="skill-cat-subtitle">{category.subtitle}</span>
+                    <h3 className="skill-cat-title">{category.title}</h3>
+                  </div>
+                </div>
+
+                <div className="skill-items-list">
+                  {category.skills.map((skill, skillIdx) => (
+                    <motion.div
+                      key={skill.name}
+                      className="skill-chip-card"
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{ delay: skillIdx * 0.04, duration: 0.35 }}
+                      whileHover={{ y: -2 }}
+                    >
+                      <div className="skill-chip-top">
+                        <span className="skill-chip-name">{skill.name}</span>
+                        <span className="skill-chip-tag">{skill.tag}</span>
+                      </div>
+                      <div className="skill-pulse-track" aria-hidden="true">
+                        <span
+                          className={`skill-pulse-beam beam-${category.accent}`}
+                          style={{ animationDelay: `${skillIdx * 0.35}s` }}
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
