@@ -1,8 +1,16 @@
+.certs-split-block {
+  margin-bottom: 4rem;
+}
+
+.certs-header,
+.achievements-header {
+  margin-bottom: 0;
+}
+
 .certs-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-bottom: 1.75rem;
 }
 
 .cert-card {
@@ -38,8 +46,8 @@
   color: var(--text-secondary);
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
-  background: rgba(139, 0, 0, 0.24);
-  border: 1px solid rgba(255, 23, 68, 0.32);
+  background: rgba(139, 0, 0, 0.28);
+  border: 1px solid rgba(255, 23, 68, 0.35);
 }
 
 .cert-category {
@@ -47,7 +55,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--crimson-soft);
+  color: #ff6b84;
 }
 
 .cert-title {
@@ -70,39 +78,44 @@
   color: #ffffff;
 }
 
-/* Extracurricular 3D Banner */
+/* Achievements 3D Banner */
+.achievements-split-block {
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(220, 20, 60, 0.2);
+}
+
 .extracurricular-card {
-  padding: 2rem;
+  padding: 1.85rem;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  flex-direction: column;
+  gap: 1rem;
   background: linear-gradient(
     135deg,
-    rgba(139, 0, 0, 0.32) 0%,
-    rgba(25, 5, 10, 0.88) 50%,
+    rgba(139, 0, 0, 0.34) 0%,
+    rgba(18, 4, 8, 0.9) 55%,
     rgba(220, 20, 60, 0.16) 100%
   );
 }
 
-.extra-left {
+.extra-top-row {
   display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
 }
 
 .extra-icon-badge {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: linear-gradient(135deg, rgba(220, 20, 60, 0.34), rgba(139, 0, 0, 0.65));
-  border: 1px solid rgba(255, 23, 68, 0.55);
+  background: linear-gradient(135deg, rgba(220, 20, 60, 0.36), rgba(139, 0, 0, 0.72));
+  border: 1px solid rgba(255, 23, 68, 0.58);
   color: #ffffff;
-  box-shadow: 0 0 24px rgba(255, 23, 68, 0.35);
+  box-shadow: 0 0 22px rgba(255, 23, 68, 0.38);
 }
 
 .extra-kicker {
@@ -112,9 +125,8 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--crimson-glow);
-  margin-bottom: 0.4rem;
 }
 
 .extra-title {
@@ -122,70 +134,54 @@
   font-size: 1.32rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
 }
 
 .extra-desc {
   color: var(--text-secondary);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   line-height: 1.65;
-  max-width: 680px;
 }
 
 .extra-events {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 0.65rem;
-  flex-shrink: 0;
+  margin-top: 0.25rem;
 }
 
 .extra-event-pill {
-  padding: 0.5rem 1.05rem;
+  padding: 0.46rem 1rem;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  text-align: center;
   white-space: nowrap;
 }
 
 .pill-bright {
-  background: rgba(255, 23, 68, 0.2);
-  border: 1px solid rgba(255, 23, 68, 0.52);
+  background: rgba(255, 23, 68, 0.22);
+  border: 1px solid rgba(255, 23, 68, 0.56);
   color: #ffffff;
 }
 
 .pill-deep {
-  background: rgba(139, 0, 0, 0.32);
-  border: 1px solid rgba(220, 20, 60, 0.45);
+  background: rgba(139, 0, 0, 0.38);
+  border: 1px solid rgba(220, 20, 60, 0.48);
   color: #ffc2cd;
 }
 
-@media (max-width: 1080px) {
-  .certs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 960px) {
+  .certs-split-block {
+    margin-bottom: 3rem;
   }
 }
 
-@media (max-width: 820px) {
-  .extracurricular-card {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.6rem;
-  }
-
-  .extra-events {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 540px) {
+@media (max-width: 560px) {
   .certs-grid {
     grid-template-columns: 1fr;
   }
 
-  .extra-left {
-    flex-direction: column;
+  .extracurricular-card {
+    padding: 1.45rem;
   }
 }

@@ -156,6 +156,36 @@ textarea {
   line-height: 1.72;
 }
 
+/* Two-Column Desktop -> Single-Column Mobile Layout Pattern */
+.split-section-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: 2.75rem;
+  align-items: start;
+}
+
+.split-left-col {
+  min-width: 0;
+}
+
+.split-right-col {
+  min-width: 0;
+}
+
+@media (min-width: 961px) {
+  .split-left-sticky {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+  }
+}
+
+@media (max-width: 960px) {
+  .split-section-grid {
+    grid-template-columns: 1fr;
+    gap: 1.85rem;
+  }
+}
+
 /* 3D Layered Glassmorphism Surface */
 .glass-card {
   position: relative;

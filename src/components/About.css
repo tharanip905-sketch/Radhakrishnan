@@ -1,8 +1,16 @@
 .about-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 2.25rem;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 2.5rem;
   align-items: start;
+}
+
+.about-left-col {
+  min-width: 0;
+}
+
+.about-header {
+  margin-bottom: 1.75rem;
 }
 
 .about-layered-stage {
@@ -13,9 +21,9 @@
   position: absolute;
   inset: 12px -12px -12px 12px;
   border-radius: var(--radius-lg);
-  background: rgba(16, 4, 7, 0.82);
-  border: 1px solid rgba(220, 20, 60, 0.25);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+  background: rgba(11, 11, 11, 0.88);
+  border: 1px solid rgba(220, 20, 60, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92);
   pointer-events: none;
   z-index: 0;
 }
@@ -23,7 +31,7 @@
 .about-bio-card {
   position: relative;
   z-index: 1;
-  padding: 2.25rem;
+  padding: 2.15rem;
   overflow: hidden;
 }
 
@@ -32,26 +40,27 @@
   height: 4px;
   border-radius: 999px;
   background: var(--grad-crimson-bar);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
   box-shadow: 0 0 16px rgba(255, 23, 68, 0.65);
 }
 
 .about-paragraphs {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 .about-paragraph {
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.78;
+  font-size: 0.99rem;
+  line-height: 1.76;
 }
 
 .about-highlights-col {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 
 .about-highlight-card {
@@ -71,19 +80,23 @@
   flex-shrink: 0;
 }
 
+.highlight-body {
+  min-width: 0;
+}
+
 .highlight-label {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--crimson-soft);
+  color: #ff6b84;
   margin-bottom: 0.2rem;
 }
 
 .highlight-value {
   font-family: var(--font-display);
-  font-size: 1.04rem;
+  font-size: 1.03rem;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.2rem;
@@ -97,6 +110,7 @@
 @media (max-width: 960px) {
   .about-grid {
     grid-template-columns: 1fr;
+    gap: 1.85rem;
   }
 
   .about-depth-backplate {
@@ -104,6 +118,6 @@
   }
 
   .about-bio-card {
-    padding: 1.6rem;
+    padding: 1.5rem;
   }
 }

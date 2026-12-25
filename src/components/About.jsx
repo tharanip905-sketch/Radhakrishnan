@@ -10,40 +10,38 @@ export default function About() {
   return (
     <section id="about" className="section section-alt">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="section-kicker">About Me</span>
-          <h2 className="section-title">
-            Engineering <span className="gradient-text">Intelligent Systems</span> &amp; Reliable Code
-          </h2>
-        </motion.div>
-
         <div className="about-grid">
+          {/* LEFT CONTENT: About Me Heading & Full Biography */}
           <motion.div
-            className="about-layered-stage"
+            className="about-left-col"
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55 }}
           >
-            <div className="about-depth-backplate" aria-hidden="true" />
-            <Tilt3DCard className="about-bio-card" intensity={5}>
-              <div className="about-bio-accent-line" />
-              <div className="about-paragraphs">
-                {aboutData.paragraphs.map((paragraph, idx) => (
-                  <p key={idx} className="about-paragraph">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </Tilt3DCard>
+            <div className="section-header about-header">
+              <span className="section-kicker">About Me</span>
+              <h2 className="section-title">
+                Engineering <span className="gradient-text">Intelligent Systems</span> &amp; Reliable Code
+              </h2>
+            </div>
+
+            <div className="about-layered-stage">
+              <div className="about-depth-backplate" aria-hidden="true" />
+              <Tilt3DCard className="about-bio-card" intensity={5}>
+                <div className="about-bio-accent-line" />
+                <div className="about-paragraphs">
+                  {aboutData.paragraphs.map((paragraph, idx) => (
+                    <p key={idx} className="about-paragraph">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </Tilt3DCard>
+            </div>
           </motion.div>
 
+          {/* RIGHT CONTENT: Visual Profile Highlights (Below on Mobile) */}
           <motion.div
             className="about-highlights-col"
             initial={{ opacity: 0, x: 24 }}

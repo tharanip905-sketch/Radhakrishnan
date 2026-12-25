@@ -79,114 +79,111 @@ export default function Contact() {
   return (
     <section id="contact" className="section section-alt">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="section-kicker">Get In Touch</span>
-          <h2 className="section-title">
-            {contactData.heading.split('Impactful')[0]}
-            <span className="gradient-text">Impactful</span>
-            {contactData.heading.split('Impactful')[1]}
-          </h2>
-          <p className="section-subtitle">{contactData.opportunityMessage}</p>
-        </motion.div>
-
         <div className="contact-grid">
-          <Tilt3DCard
-            className="contact-info-card"
-            intensity={5}
+          {/* LEFT CONTENT: Contact Heading, Opportunity Message & Channels */}
+          <motion.div
+            className="contact-left-col"
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55 }}
           >
-            <div className="contact-availability-badge">
-              <Sparkles size={15} />
-              <span>Open for Internships &amp; Entry-Level Roles</span>
+            <div className="section-header contact-header">
+              <span className="section-kicker">Get In Touch</span>
+              <h2 className="section-title">
+                {contactData.heading.split('Impactful')[0]}
+                <span className="gradient-text">Impactful</span>
+                {contactData.heading.split('Impactful')[1]}
+              </h2>
+              <p className="section-subtitle">{contactData.opportunityMessage}</p>
             </div>
 
-            <h3 className="contact-panel-title">Direct Contact Channels</h3>
+            <Tilt3DCard className="contact-info-card" intensity={5}>
+              <div className="contact-availability-badge">
+                <Sparkles size={15} />
+                <span>Open for Internships &amp; Entry-Level Roles</span>
+              </div>
 
-            <div className="contact-details-list">
-              <div className="contact-detail-item">
-                <div className="contact-icon icon-crimson">
-                  <Mail size={19} />
+              <h3 className="contact-panel-title">Direct Contact Channels</h3>
+
+              <div className="contact-details-list">
+                <div className="contact-detail-item">
+                  <div className="contact-icon icon-crimson">
+                    <Mail size={19} />
+                  </div>
+                  <div className="contact-detail-text">
+                    <span className="detail-label">Email</span>
+                    <div className="detail-value-row">
+                      <a href={`mailto:${personalInfo.email}`} className="detail-link">
+                        {personalInfo.email}
+                      </a>
+                      <button
+                        type="button"
+                        className="copy-email-btn"
+                        onClick={handleCopyEmail}
+                        aria-label="Copy email address"
+                        title="Copy email"
+                      >
+                        {copied ? <Check size={14} /> : <Copy size={14} />}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <div className="contact-detail-text">
-                  <span className="detail-label">Email</span>
-                  <div className="detail-value-row">
-                    <a href={`mailto:${personalInfo.email}`} className="detail-link">
-                      {personalInfo.email}
+
+                <div className="contact-detail-item">
+                  <div className="contact-icon icon-dark-crimson">
+                    <Phone size={19} />
+                  </div>
+                  <div className="contact-detail-text">
+                    <span className="detail-label">Phone</span>
+                    <a href={personalInfo.phoneHref} className="detail-link">
+                      {personalInfo.phone}
                     </a>
-                    <button
-                      type="button"
-                      className="copy-email-btn"
-                      onClick={handleCopyEmail}
-                      aria-label="Copy email address"
-                      title="Copy email"
-                    >
-                      {copied ? <Check size={14} /> : <Copy size={14} />}
-                    </button>
+                  </div>
+                </div>
+
+                <div className="contact-detail-item">
+                  <div className="contact-icon icon-crimson">
+                    <MapPin size={19} />
+                  </div>
+                  <div className="contact-detail-text">
+                    <span className="detail-label">Location</span>
+                    <span className="detail-value">{personalInfo.locationDetail}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="contact-detail-item">
-                <div className="contact-icon icon-dark-crimson">
-                  <Phone size={19} />
-                </div>
-                <div className="contact-detail-text">
-                  <span className="detail-label">Phone</span>
-                  <a href={personalInfo.phoneHref} className="detail-link">
-                    {personalInfo.phone}
+              <div className="contact-social-section">
+                <span className="detail-label">Social Profiles</span>
+                <div className="contact-social-links">
+                  <a
+                    href={personalInfo.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-crimson-glass"
+                  >
+                    <Linkedin size={17} />
+                    <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href={personalInfo.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-crimson-outline"
+                  >
+                    <Github size={17} />
+                    <span>GitHub</span>
+                  </a>
+                  <a href={`mailto:${personalInfo.email}`} className="btn btn-primary">
+                    <Mail size={17} />
+                    <span>Email Me</span>
                   </a>
                 </div>
               </div>
+            </Tilt3DCard>
+          </motion.div>
 
-              <div className="contact-detail-item">
-                <div className="contact-icon icon-crimson">
-                  <MapPin size={19} />
-                </div>
-                <div className="contact-detail-text">
-                  <span className="detail-label">Location</span>
-                  <span className="detail-value">{personalInfo.locationDetail}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="contact-social-section">
-              <span className="detail-label">Social Profiles</span>
-              <div className="contact-social-links">
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-crimson-glass"
-                >
-                  <Linkedin size={17} />
-                  <span>LinkedIn</span>
-                </a>
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-crimson-outline"
-                >
-                  <Github size={17} />
-                  <span>GitHub</span>
-                </a>
-                <a href={`mailto:${personalInfo.email}`} className="btn btn-primary">
-                  <Mail size={17} />
-                  <span>Email Me</span>
-                </a>
-              </div>
-            </div>
-          </Tilt3DCard>
-
+          {/* RIGHT CONTENT: 3D Contact Form (Below on Mobile) */}
           <Tilt3DCard
             className="contact-form-card"
             intensity={4}

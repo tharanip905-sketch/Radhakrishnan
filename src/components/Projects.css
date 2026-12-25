@@ -1,15 +1,49 @@
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.85rem;
-  align-items: start;
+.projects-header {
+  margin-bottom: 1.5rem;
+}
+
+.projects-overview-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.overview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #ffc2cd;
+  background: rgba(139, 0, 0, 0.36);
+  border: 1px solid rgba(255, 23, 68, 0.45);
+}
+
+.overview-text {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.overview-gh-btn {
+  align-self: flex-start;
+}
+
+.projects-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .project-card {
-  padding: 2rem;
+  padding: 1.85rem;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.1rem;
 }
 
 .project-card-top {
@@ -21,7 +55,7 @@
 
 .project-index {
   font-family: var(--font-display);
-  font-size: 2.05rem;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1;
   background: var(--grad-crimson-text);
@@ -39,14 +73,14 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  background: rgba(139, 0, 0, 0.32);
-  border: 1px solid rgba(255, 23, 68, 0.45);
-  color: #ffb3c1;
+  background: rgba(139, 0, 0, 0.35);
+  border: 1px solid rgba(255, 23, 68, 0.48);
+  color: #ffb8c6;
 }
 
 .project-title {
   font-family: var(--font-display);
-  font-size: 1.48rem;
+  font-size: 1.44rem;
   font-weight: 700;
   line-height: 1.28;
   color: var(--text-primary);
@@ -54,21 +88,21 @@
 
 .project-description {
   color: var(--text-primary);
-  font-size: 0.98rem;
+  font-size: 0.97rem;
   font-weight: 500;
 }
 
 .project-problem {
   color: var(--text-secondary);
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   line-height: 1.65;
 }
 
 .project-workflow-box {
-  padding: 1.1rem 1.15rem;
+  padding: 1.05rem 1.1rem;
   border-radius: 14px;
-  background: rgba(10, 4, 6, 0.75);
-  border: 1px solid rgba(220, 20, 60, 0.24);
+  background: rgba(11, 11, 11, 0.82);
+  border: 1px solid rgba(220, 20, 60, 0.28);
 }
 
 .workflow-label {
@@ -79,7 +113,7 @@
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--crimson-soft);
+  color: #ff6b84;
   margin-bottom: 0.75rem;
 }
 
@@ -94,7 +128,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.89rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }
 
@@ -110,8 +144,8 @@
 .case-study-inner {
   padding: 1.15rem;
   border-radius: 12px;
-  background: rgba(10, 4, 6, 0.88);
-  border: 1px solid rgba(255, 23, 68, 0.28);
+  background: rgba(11, 11, 11, 0.92);
+  border: 1px solid rgba(255, 23, 68, 0.3);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -144,8 +178,8 @@
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--text-secondary);
-  background: rgba(16, 16, 16, 0.88);
-  border: 1px solid rgba(220, 20, 60, 0.28);
+  background: rgba(11, 11, 11, 0.9);
+  border: 1px solid rgba(220, 20, 60, 0.3);
 }
 
 .project-actions {
@@ -154,40 +188,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  margin-top: 0.35rem;
+  margin-top: 0.3rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(220, 20, 60, 0.2);
-}
-
-.case-study-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: rgba(16, 16, 16, 0.82);
-  border: 1px solid rgba(220, 20, 60, 0.35);
-  color: var(--text-secondary);
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.86rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.case-study-toggle-btn:hover {
-  color: #ffffff;
-  border-color: var(--crimson-glow);
-  background: rgba(220, 20, 60, 0.16);
-  box-shadow: 0 0 16px rgba(255, 23, 68, 0.26);
+  border-top: 1px solid rgba(220, 20, 60, 0.22);
 }
 
 @media (max-width: 960px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
   .project-card {
     padding: 1.45rem;
+  }
+
+  .overview-gh-btn {
+    width: 100%;
   }
 }
 
