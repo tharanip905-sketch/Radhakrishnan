@@ -16,24 +16,23 @@ export default function ParticleBackground() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const mouse = { x: null, y: null, radius: 140 };
+    const mouse = { x: null, y: null, radius: 145 };
     const palette = [
-      'rgba(220, 20, 60, 0.72)',  // Accent crimson
-      'rgba(139, 0, 0, 0.7)',     // Dark crimson
-      'rgba(23, 107, 255, 0.75)', // Electric blue
-      'rgba(0, 166, 255, 0.7)',   // Secondary blue
+      'rgba(255, 23, 68, 0.78)',  // Bright red glow
+      'rgba(220, 20, 60, 0.72)',  // Primary crimson
+      'rgba(139, 0, 0, 0.78)',    // Dark crimson
+      'rgba(255, 82, 119, 0.58)', // Soft crimson highlight
     ];
 
     const createParticles = () => {
-      const count = Math.min(Math.floor((width * height) / 22000), 68);
+      const count = Math.min(Math.floor((width * height) / 24000), 60);
       return Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.42,
-        radius: Math.random() * 1.8 + 1.1,
+        vx: (Math.random() - 0.5) * 0.36,
+        vy: (Math.random() - 0.5) * 0.36,
+        radius: Math.random() * 1.8 + 1,
         color: palette[idx % palette.length],
-        isRed: idx % 2 === 0,
       }));
     };
 
@@ -76,8 +75,8 @@ export default function ParticleBackground() {
           const dist = Math.hypot(dx, dy);
           if (dist < mouse.radius && dist > 0) {
             const force = (mouse.radius - dist) / mouse.radius;
-            p.x -= (dx / dist) * force * 0.6;
-            p.y -= (dy / dist) * force * 0.6;
+            p.x -= (dx / dist) * force * 0.55;
+            p.y -= (dy / dist) * force * 0.55;
           }
         }
 
@@ -92,18 +91,13 @@ export default function ParticleBackground() {
           const dy = p.y - q.y;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * 0.16;
+          if (dist < 130) {
+            const alpha = (1 - dist / 130) * 0.16;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle =
-              p.isRed && q.isRed
-                ? `rgba(220, 20, 60, ${alpha})`
-                : !p.isRed && !q.isRed
-                ? `rgba(23, 107, 255, ${alpha})`
-                : `rgba(140, 90, 220, ${alpha * 0.85})`;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgba(220, 20, 60, ${alpha})`;
+            ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         }
@@ -133,7 +127,7 @@ export default function ParticleBackground() {
         height: '100%',
         pointerEvents: 'none',
         zIndex: 1,
-        opacity: 0.75,
+        opacity: 0.72,
       }}
     />
   );

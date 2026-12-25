@@ -12,8 +12,8 @@
   bottom: 0.8rem;
   left: 19px;
   width: 2px;
-  background: linear-gradient(180deg, var(--electric-blue), var(--crimson-accent), rgba(23, 107, 255, 0.35));
-  box-shadow: 0 0 12px rgba(23, 107, 255, 0.4);
+  background: linear-gradient(180deg, var(--crimson-glow), var(--crimson-primary), rgba(139, 0, 0, 0.3));
+  box-shadow: 0 0 14px rgba(255, 23, 68, 0.45);
 }
 
 .edu-entry {
@@ -31,34 +31,14 @@
   align-items: center;
   justify-content: center;
   z-index: 2;
-}
-
-.edu-node-blue {
-  background: linear-gradient(135deg, rgba(23, 107, 255, 0.32), rgba(0, 166, 255, 0.28));
-  border: 1px solid var(--secondary-blue);
+  background: linear-gradient(135deg, rgba(220, 20, 60, 0.36), rgba(139, 0, 0, 0.62));
+  border: 1px solid var(--crimson-glow);
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(0, 166, 255, 0.42);
-}
-
-.edu-node-red {
-  background: linear-gradient(135deg, rgba(220, 20, 60, 0.3), rgba(139, 0, 0, 0.42));
-  border: 1px solid var(--crimson-accent);
-  color: #ffffff;
-  box-shadow: 0 0 18px rgba(220, 20, 60, 0.4);
+  box-shadow: 0 0 20px rgba(255, 23, 68, 0.45);
 }
 
 .edu-card {
   padding: 1.75rem 2rem;
-}
-
-.edu-accent-blue:hover {
-  border-color: var(--border-blue);
-  box-shadow: var(--glow-blue);
-}
-
-.edu-accent-red:hover {
-  border-color: var(--border-red);
-  box-shadow: var(--glow-red);
 }
 
 .edu-card-main {
@@ -74,7 +54,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--crimson-soft);
   margin-bottom: 0.35rem;
 }
 
@@ -108,21 +88,14 @@
 }
 
 .edu-score-box {
-  min-width: 132px;
-  padding: 0.9rem 1.15rem;
+  min-width: 136px;
+  padding: 0.92rem 1.2rem;
   border-radius: 14px;
   text-align: center;
   flex-shrink: 0;
-}
-
-.score-blue {
-  background: rgba(23, 107, 255, 0.12);
-  border: 1px solid rgba(0, 166, 255, 0.35);
-}
-
-.score-red {
-  background: rgba(220, 20, 60, 0.12);
-  border: 1px solid rgba(220, 20, 60, 0.38);
+  background: linear-gradient(145deg, rgba(139, 0, 0, 0.32), rgba(25, 5, 10, 0.92));
+  border: 1px solid rgba(255, 23, 68, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .score-label {
@@ -133,7 +106,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: var(--crimson-soft);
   margin-bottom: 0.25rem;
 }
 

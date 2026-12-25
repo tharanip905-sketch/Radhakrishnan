@@ -10,16 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-}
-
-.cert-accent-red:hover {
-  border-color: var(--border-red);
-  box-shadow: var(--glow-red);
-}
-
-.cert-accent-blue:hover {
-  border-color: var(--border-blue);
-  box-shadow: var(--glow-blue);
+  height: 100%;
 }
 
 .cert-card-top {
@@ -44,11 +35,11 @@
   gap: 0.3rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(139, 0, 0, 0.24);
+  border: 1px solid rgba(255, 23, 68, 0.32);
 }
 
 .cert-category {
@@ -56,7 +47,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: var(--crimson-soft);
 }
 
 .cert-title {
@@ -76,10 +67,10 @@
 
 .cert-issuer span {
   font-weight: 600;
-  color: var(--secondary-blue);
+  color: #ffffff;
 }
 
-/* Extracurricular Banner */
+/* Extracurricular 3D Banner */
 .extracurricular-card {
   padding: 2rem;
   display: flex;
@@ -88,9 +79,9 @@
   gap: 2rem;
   background: linear-gradient(
     135deg,
-    rgba(220, 20, 60, 0.08) 0%,
-    rgba(14, 14, 20, 0.82) 50%,
-    rgba(23, 107, 255, 0.09) 100%
+    rgba(139, 0, 0, 0.32) 0%,
+    rgba(25, 5, 10, 0.88) 50%,
+    rgba(220, 20, 60, 0.16) 100%
   );
 }
 
@@ -108,10 +99,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: linear-gradient(135deg, rgba(220, 20, 60, 0.25), rgba(23, 107, 255, 0.25));
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, rgba(220, 20, 60, 0.34), rgba(139, 0, 0, 0.65));
+  border: 1px solid rgba(255, 23, 68, 0.55);
   color: #ffffff;
-  box-shadow: var(--glow-dual);
+  box-shadow: 0 0 24px rgba(255, 23, 68, 0.35);
 }
 
 .extra-kicker {
@@ -122,7 +113,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--secondary-blue);
+  color: var(--crimson-glow);
   margin-bottom: 0.4rem;
 }
 
@@ -158,16 +149,16 @@
   white-space: nowrap;
 }
 
-.pill-red {
-  background: rgba(220, 20, 60, 0.15);
-  border: 1px solid rgba(220, 20, 60, 0.45);
-  color: #fda4af;
+.pill-bright {
+  background: rgba(255, 23, 68, 0.2);
+  border: 1px solid rgba(255, 23, 68, 0.52);
+  color: #ffffff;
 }
 
-.pill-blue {
-  background: rgba(23, 107, 255, 0.15);
-  border: 1px solid rgba(0, 166, 255, 0.45);
-  color: #93c5fd;
+.pill-deep {
+  background: rgba(139, 0, 0, 0.32);
+  border: 1px solid rgba(220, 20, 60, 0.45);
+  color: #ffc2cd;
 }
 
 @media (max-width: 1080px) {
@@ -180,6 +171,7 @@
   .extracurricular-card {
     flex-direction: column;
     align-items: flex-start;
+    padding: 1.6rem;
   }
 
   .extra-events {

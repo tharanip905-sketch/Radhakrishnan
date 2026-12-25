@@ -43,7 +43,7 @@ export const aboutData = {
       label: 'Academic Degree',
       value: 'B.E. Computer Science and Engineering',
       subvalue: 'Paavai College of Engineering (2023–2027)',
-      accent: 'blue',
+      accent: 'crimson',
     },
     {
       label: 'Core Focus',
@@ -55,7 +55,7 @@ export const aboutData = {
       label: 'Core Development',
       value: 'Python & Java Programming',
       subvalue: 'Clean, structured, reliable implementation',
-      accent: 'blue',
+      accent: 'crimson',
     },
     {
       label: 'Industry Experience',
@@ -67,7 +67,7 @@ export const aboutData = {
       label: 'Engineering Mindset',
       value: 'Solving Real-World Problems',
       subvalue: 'Data preprocessing, EDA, benchmarking & teamwork',
-      accent: 'blue',
+      accent: 'crimson',
     },
   ],
 };
@@ -90,7 +90,7 @@ export const skillsData = {
       id: 'ml-ds',
       title: 'Machine Learning & Data Science',
       subtitle: 'Modeling & Analytics',
-      accent: 'blue',
+      accent: 'crimson',
       skills: [
         { name: 'Scikit-learn', tag: 'ML Pipelines' },
         { name: 'Pandas', tag: 'Data Manipulation' },
@@ -113,7 +113,7 @@ export const skillsData = {
       id: 'tools',
       title: 'Tools & Platforms',
       subtitle: 'Workflow & Data',
-      accent: 'blue',
+      accent: 'crimson',
       skills: [
         { name: 'Git', tag: 'Version Control' },
         { name: 'GitHub', tag: 'Code Collaboration' },
@@ -171,7 +171,7 @@ export const projectsData = [
     index: '02',
     title: 'House Price Prediction Using Smart Regression Techniques',
     category: 'Predictive Regression Analytics',
-    accent: 'blue',
+    accent: 'crimson',
     description:
       'A machine learning project that estimates residential property prices using housing features and regression techniques.',
     problem:
@@ -218,7 +218,7 @@ export const educationData = [
     period: '2023–2027',
     scoreLabel: 'CGPA',
     scoreValue: '7.79',
-    accent: 'blue',
+    accent: 'crimson',
     status: 'Pursuing Undergraduate Degree',
   },
   {
@@ -238,7 +238,7 @@ export const educationData = [
     period: 'Secondary School',
     scoreLabel: 'Percentage',
     scoreValue: '99%',
-    accent: 'blue',
+    accent: 'crimson',
     status: 'Secondary Education',
   },
 ];
@@ -254,7 +254,7 @@ export const certificationsData = [
     title: 'Game Development',
     issuer: 'Karpagam',
     category: 'Interactive Software',
-    accent: 'blue',
+    accent: 'crimson',
   },
   {
     title: 'Paper Presentation',
@@ -266,7 +266,7 @@ export const certificationsData = [
     title: 'Climate and Environment',
     issuer: 'Way2me',
     category: 'Environmental Awareness',
-    accent: 'blue',
+    accent: 'crimson',
   },
 ];
 

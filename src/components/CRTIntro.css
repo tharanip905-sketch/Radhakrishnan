@@ -1,0 +1,291 @@
+.crt-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+.crt-flicker-active {
+  animation: crtFlicker 0.22s steps(2, end) 2;
+}
+
+.crt-intro-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.55) 3px,
+    rgba(165, 0, 33, 0.08) 4px
+  );
+  transition: opacity 0.25s ease;
+}
+
+.crt-intro-scanlines.scanlines-on {
+  opacity: 0.85;
+}
+
+.crt-ambient-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(165, 0, 33, 0.26) 0%, rgba(101, 0, 21, 0.12) 38%, #050505 78%);
+  transition: opacity 0.35s ease;
+}
+
+.crt-ambient-bloom.bloom-on {
+  opacity: 1;
+}
+
+.crt-skip-btn {
+  position: absolute;
+  top: calc(1.1rem + env(safe-area-inset-top, 0px));
+  right: 1.15rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  min-height: 38px;
+  border-radius: 999px;
+  background: rgba(11, 11, 11, 0.86);
+  border: 1px solid rgba(220, 20, 60, 0.5);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 23, 68, 0.25);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.crt-skip-btn:hover {
+  background: rgba(101, 0, 21, 0.7);
+  border-color: var(--crimson-glow);
+  box-shadow: 0 0 24px rgba(255, 23, 68, 0.5);
+}
+
+/* Step 1: Center Red Dot */
+.crt-phosphor-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff1744;
+  box-shadow:
+    0 0 16px #ff1744,
+    0 0 42px #dc143c,
+    0 0 84px #650015;
+}
+
+/* Step 2: CRT Horizontal Beam & Glitch */
+.crt-activation-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crt-horizontal-beam {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #dc143c, #ff1744, #dc143c, transparent);
+  box-shadow: 0 0 24px #ff1744, 0 0 54px #a50021;
+}
+
+.crt-vertical-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 23, 68, 0.45);
+  box-shadow: 0 0 22px rgba(255, 23, 68, 0.65);
+}
+
+.crt-glitch-banner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  color: #ff1744;
+  text-shadow: 2px 0 #650015, -2px 0 #dc143c;
+  animation: crtGlitchShift 0.18s steps(2, end) infinite;
+}
+
+/* Step 3: Terminal Initialization */
+.crt-terminal-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
+  padding: 1.4rem 1.35rem;
+  border-radius: 16px;
+  background: rgba(11, 11, 11, 0.9);
+  border: 1px solid rgba(220, 20, 60, 0.48);
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.9),
+    0 0 36px rgba(165, 0, 33, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.crt-terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.95rem;
+  border-bottom: 1px solid rgba(165, 0, 33, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #bdbdbd;
+}
+
+.crt-term-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff1744;
+  box-shadow: 0 0 10px #ff1744;
+}
+
+.crt-terminal-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 140px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.74rem, 2.8vw, 0.88rem);
+}
+
+.crt-terminal-line {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+}
+
+.crt-prompt {
+  color: #ff1744;
+  font-weight: 700;
+}
+
+.crt-line-ready {
+  color: #ff1744;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(255, 23, 68, 0.65);
+}
+
+.crt-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: #ff1744;
+  box-shadow: 0 0 8px #ff1744;
+  animation: blinkCursor 0.65s steps(2, end) infinite;
+}
+
+/* Step 4: 3D Metallic Crimson RV Logo */
+.crt-logo-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.crt-logo-ring {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 23, 68, 0.55);
+  box-shadow:
+    0 0 38px rgba(255, 23, 68, 0.45),
+    inset 0 0 28px rgba(165, 0, 33, 0.45);
+  animation: ringPulse 1.2s ease-in-out infinite;
+}
+
+.crt-logo-3d {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 16vw, 6.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  background: linear-gradient(165deg, #ffffff 0%, #ff5277 26%, #dc143c 55%, #650015 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 23, 68, 0.85);
+  filter: drop-shadow(0 6px 0 #3a000b) drop-shadow(0 0 28px rgba(255, 23, 68, 0.75));
+}
+
+.crt-logo-caption {
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.28em;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 23, 68, 0.55);
+}
+
+@keyframes crtFlicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.68;
+  }
+}
+
+@keyframes crtGlitchShift {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-2px, 1px);
+  }
+  66% {
+    transform: translate(2px, -1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}

@@ -66,7 +66,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-neon-blue"
+                className="btn btn-crimson-glass"
               >
                 <ExternalLink size={17} />
                 View LinkedIn Profile

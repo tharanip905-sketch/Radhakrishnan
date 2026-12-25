@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { contactData, personalInfo } from '../data/portfolioData';
+import Tilt3DCard from './Tilt3DCard';
 import './Contact.css';
 
 export default function Contact() {
@@ -23,7 +24,7 @@ export default function Contact() {
     message: '',
   });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | submitted
+  const [status, setStatus] = useState('idle');
   const [copied, setCopied] = useState(false);
 
   const validate = () => {
@@ -76,7 +77,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section section-alt">
       <div className="container">
         <motion.div
           className="section-header"
@@ -95,8 +96,9 @@ export default function Contact() {
         </motion.div>
 
         <div className="contact-grid">
-          <motion.div
-            className="glass-card contact-info-card"
+          <Tilt3DCard
+            className="contact-info-card"
+            intensity={5}
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -111,7 +113,7 @@ export default function Contact() {
 
             <div className="contact-details-list">
               <div className="contact-detail-item">
-                <div className="contact-icon icon-red">
+                <div className="contact-icon icon-crimson">
                   <Mail size={19} />
                 </div>
                 <div className="contact-detail-text">
@@ -134,7 +136,7 @@ export default function Contact() {
               </div>
 
               <div className="contact-detail-item">
-                <div className="contact-icon icon-blue">
+                <div className="contact-icon icon-dark-crimson">
                   <Phone size={19} />
                 </div>
                 <div className="contact-detail-text">
@@ -146,7 +148,7 @@ export default function Contact() {
               </div>
 
               <div className="contact-detail-item">
-                <div className="contact-icon icon-red">
+                <div className="contact-icon icon-crimson">
                   <MapPin size={19} />
                 </div>
                 <div className="contact-detail-text">
@@ -163,7 +165,7 @@ export default function Contact() {
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-neon-blue"
+                  className="btn btn-crimson-glass"
                 >
                   <Linkedin size={17} />
                   <span>LinkedIn</span>
@@ -172,7 +174,7 @@ export default function Contact() {
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-neon-red"
+                  className="btn btn-crimson-outline"
                 >
                   <Github size={17} />
                   <span>GitHub</span>
@@ -183,10 +185,11 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </Tilt3DCard>
 
-          <motion.div
-            className="glass-card contact-form-card"
+          <Tilt3DCard
+            className="contact-form-card"
+            intensity={4}
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -280,7 +283,7 @@ export default function Contact() {
                 )}
               </div>
             </form>
-          </motion.div>
+          </Tilt3DCard>
         </div>
       </div>
     </section>

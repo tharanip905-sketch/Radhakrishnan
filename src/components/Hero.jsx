@@ -9,25 +9,24 @@ import {
   Code2,
   Sparkles,
   Terminal,
+  UserCheck,
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import Tilt3DCard from './Tilt3DCard';
 import './Hero.css';
 
-export default function Hero({ onDownloadResume }) {
+export default function Hero({ onDownloadResume, introDone = true }) {
+  const show = introDone;
+
   return (
     <section id="home" className="hero-section">
       <div className="container hero-grid">
-        <motion.div
-          className="hero-content"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="hero-content">
           <motion.div
             className="hero-status-pill"
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1, duration: 0.45 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ delay: 0.08, duration: 0.42 }}
           >
             <span className="status-pulse-dot" />
             <Sparkles size={14} className="status-sparkle" />
@@ -37,17 +36,17 @@ export default function Hero({ onDownloadResume }) {
           <motion.h1
             className="hero-heading"
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18, duration: 0.55 }}
+            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ delay: 0.16, duration: 0.5 }}
           >
-            Hi, I&apos;m <span className="hero-name-highlight">Radhakrishnan V</span>
+            Hi, I&apos;m <span className="hero-name-highlight">Radhakrishnan V.</span>
           </motion.h1>
 
           <motion.p
             className="hero-role"
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.26, duration: 0.55 }}
+            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ delay: 0.24, duration: 0.48 }}
           >
             {personalInfo.role}
           </motion.p>
@@ -55,37 +54,51 @@ export default function Hero({ onDownloadResume }) {
           <motion.p
             className="hero-tagline"
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.34, duration: 0.55 }}
+            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ delay: 0.32, duration: 0.48 }}
           >
             {personalInfo.tagline}
           </motion.p>
 
-          <motion.div
-            className="hero-cta-group"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.42, duration: 0.55 }}
-          >
-            <a href="#projects" className="btn btn-primary">
+          <div className="hero-cta-group">
+            <motion.a
+              href="#projects"
+              className="btn btn-primary"
+              initial={{ opacity: 0, y: 14 }}
+              animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ delay: 0.4, duration: 0.4 }}
+            >
               <span>View Projects</span>
               <ArrowRight size={17} />
-            </a>
-            <button type="button" onClick={onDownloadResume} className="btn btn-neon-blue">
+            </motion.a>
+            <motion.button
+              type="button"
+              onClick={onDownloadResume}
+              className="btn btn-crimson-glass"
+              initial={{ opacity: 0, y: 14 }}
+              animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ delay: 0.5, duration: 0.4 }}
+            >
               <Download size={17} />
               <span>Download Resume</span>
-            </button>
-            <a href="#contact" className="btn btn-neon-red">
+            </motion.button>
+            <motion.a
+              href="#contact"
+              className="btn btn-crimson-outline"
+              initial={{ opacity: 0, y: 14 }}
+              animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ delay: 0.6, duration: 0.4 }}
+            >
               <Mail size={17} />
               <span>Contact Me</span>
-            </a>
-          </motion.div>
+            </motion.a>
+          </div>
 
           <motion.div
             className="hero-socials"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.52, duration: 0.55 }}
+            animate={show ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ delay: 0.68, duration: 0.45 }}
           >
             <span className="hero-socials-label">Connect:</span>
             <div className="hero-social-icons">
@@ -119,24 +132,75 @@ export default function Hero({ onDownloadResume }) {
               </a>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
 
         <motion.div
           className="hero-visual"
-          initial={{ opacity: 0, scale: 0.94, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.22, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, scale: 0.94, y: 22 }}
+          animate={show ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.94, y: 22 }}
+          transition={{ delay: 0.28, duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="dev-hud-container">
-            <div className="hud-orbit hud-orbit-red" aria-hidden="true" />
-            <div className="hud-orbit hud-orbit-blue" aria-hidden="true" />
+            <div className="hud-orbit hud-orbit-primary" aria-hidden="true" />
+            <div className="hud-orbit hud-orbit-deep" aria-hidden="true" />
+            <div className="hud-ring-outer" aria-hidden="true" />
+            <div className="hud-backplate" aria-hidden="true" />
 
-            <div className="glass-card dev-terminal-card">
+            {/* Floating 3D Profile Frame + Holographic Developer Illustration */}
+            <motion.div
+              className="floating-profile-frame"
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <div className="profile-crest-3d" aria-hidden="true">
+                <svg viewBox="0 0 64 64" className="dev-illustration-svg">
+                  <defs>
+                    <linearGradient id="crimsonAvatarGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#FF1744" />
+                      <stop offset="55%" stopColor="#DC143C" />
+                      <stop offset="100%" stopColor="#650015" />
+                    </linearGradient>
+                  </defs>
+                  <polygon
+                    points="32,4 58,18 58,46 32,60 6,46 6,18"
+                    fill="rgba(18,4,8,0.9)"
+                    stroke="url(#crimsonAvatarGrad)"
+                    strokeWidth="2.2"
+                  />
+                  <circle cx="32" cy="24" r="8" fill="none" stroke="#FF1744" strokeWidth="2" />
+                  <path
+                    d="M18 46 C20 36, 44 36, 46 46"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M13 24 L18 28 L13 32 M51 24 L46 28 L51 32"
+                    fill="none"
+                    stroke="#FF1744"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <div className="profile-frame-meta">
+                <span className="profile-frame-name">Radhakrishnan V</span>
+                <span className="profile-frame-sub">
+                  <UserCheck size={12} />
+                  B.E. CSE • Paavai College
+                </span>
+              </div>
+              <span className="profile-live-chip">RV // 3D</span>
+            </motion.div>
+
+            <Tilt3DCard className="dev-terminal-card" intensity={9}>
               <div className="terminal-topbar">
                 <div className="terminal-dots">
-                  <span className="dot-red" />
-                  <span className="dot-amber" />
-                  <span className="dot-blue" />
+                  <span className="dot-crimson" />
+                  <span className="dot-dark-red" />
+                  <span className="dot-silver" />
                 </div>
                 <span className="terminal-filename">
                   <Terminal size={13} />
@@ -203,16 +267,16 @@ export default function Hero({ onDownloadResume }) {
               </div>
 
               <div className="terminal-footer-pills">
-                <div className="hud-pill hud-pill-red">
+                <div className="hud-pill">
                   <Cpu size={14} />
                   <span>Supervised ML Pipelines</span>
                 </div>
-                <div className="hud-pill hud-pill-blue">
+                <div className="hud-pill">
                   <Code2 size={14} />
                   <span>Python &amp; Java Engineering</span>
                 </div>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
         </motion.div>
       </div>

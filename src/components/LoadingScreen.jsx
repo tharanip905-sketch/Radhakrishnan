@@ -15,7 +15,7 @@ export default function LoadingScreen({ isVisible }) {
           <div className="loader-content">
             <div className="loader-emblem">
               <div className="loader-ring loader-ring-red" />
-              <div className="loader-ring loader-ring-blue" />
+              <div className="loader-ring loader-ring-inner" />
               <span className="loader-initials">RV</span>
             </div>
 

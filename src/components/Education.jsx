@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { GraduationCap, MapPin, Award, Calendar } from 'lucide-react';
 import { educationData } from '../data/portfolioData';
+import Tilt3DCard from './Tilt3DCard';
 import './Education.css';
 
 export default function Education() {
   return (
-    <section id="education" className="section">
+    <section id="education" className="section section-alt">
       <div className="container">
         <motion.div
           className="section-header"
@@ -32,11 +33,11 @@ export default function Education() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ delay: idx * 0.1, duration: 0.5 }}
             >
-              <div className={`edu-node edu-node-${edu.accent}`} aria-hidden="true">
+              <div className="edu-node" aria-hidden="true">
                 <GraduationCap size={17} />
               </div>
 
-              <div className={`glass-card edu-card edu-accent-${edu.accent}`}>
+              <Tilt3DCard className="edu-card" intensity={6}>
                 <div className="edu-card-main">
                   <div className="edu-info">
                     <span className="edu-status">{edu.status}</span>
@@ -54,7 +55,7 @@ export default function Education() {
                     </div>
                   </div>
 
-                  <div className={`edu-score-box score-${edu.accent}`}>
+                  <div className="edu-score-box">
                     <div className="score-label">
                       <Award size={14} />
                       <span>{edu.scoreLabel}</span>
@@ -62,7 +63,7 @@ export default function Education() {
                     <div className="score-value">{edu.scoreValue}</div>
                   </div>
                 </div>
-              </div>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>

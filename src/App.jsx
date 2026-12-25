@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { navLinks, personalInfo } from './data/portfolioData';
-import LoadingScreen from './components/LoadingScreen';
+import CRTIntro from './components/CRTIntro';
 import ParticleBackground from './components/ParticleBackground';
 import Navbar from './components/Navbar';
+import MobileBottomNav from './components/MobileBottomNav';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -16,14 +18,14 @@ import BackToTop from './components/BackToTop';
 import ResumeModal from './components/ResumeModal';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [introDone, setIntroDone] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 950);
-    return () => clearTimeout(timer);
-  }, []);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const topOrbY = useTransform(scrollY, [0, 2400], [0, 140]);
+  const bottomOrbY = useTransform(scrollY, [0, 2400], [0, -140]);
 
   useEffect(() => {
     const sectionIds = navLinks.map((link) => link.id);
@@ -69,6 +71,10 @@ export default function App() {
     };
   }, []);
 
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
+
   const handleDownloadResume = useCallback(async () => {
     try {
       const response = await fetch(personalInfo.resumePath, { method: 'HEAD' });
@@ -90,20 +96,34 @@ export default function App() {
 
   return (
     <>
-      <LoadingScreen isVisible={loading} />
+      <CRTIntro onComplete={handleIntroComplete} />
 
       <div className="ambient-backdrop" aria-hidden="true">
-        <div className="ambient-orb ambient-orb-red" />
-        <div className="ambient-orb ambient-orb-blue" />
-        <div className="ambient-grid" />
+        <motion.div
+          className="ambient-orb ambient-orb-top"
+          style={prefersReducedMotion ? undefined : { y: topOrbY }}
+        />
+        <motion.div
+          className="ambient-orb ambient-orb-bottom"
+          style={prefersReducedMotion ? undefined : { y: bottomOrbY }}
+        />
+        <div className="ambient-orb ambient-orb-center" />
+        <div className="ambient-grid-3d" />
       </div>
+
+      <div className="crt-vignette-overlay" aria-hidden="true" />
+      <div className="crt-scanlines-overlay" aria-hidden="true" />
 
       <ParticleBackground />
 
-      <Navbar activeSection={activeSection} onDownloadResume={handleDownloadResume} />
+      <Navbar
+        activeSection={activeSection}
+        onDownloadResume={handleDownloadResume}
+        introDone={introDone}
+      />
 
       <main>
-        <Hero onDownloadResume={handleDownloadResume} />
+        <Hero onDownloadResume={handleDownloadResume} introDone={introDone} />
         <About />
         <Skills />
         <Projects />
@@ -114,6 +134,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <MobileBottomNav activeSection={activeSection} />
       <BackToTop />
       <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
     </>

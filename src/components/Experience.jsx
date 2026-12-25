@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Briefcase, Calendar, FolderGit2, CheckCircle2 } from 'lucide-react';
 import { experienceData } from '../data/portfolioData';
+import Tilt3DCard from './Tilt3DCard';
 import './Experience.css';
 
 export default function Experience() {
@@ -36,7 +37,7 @@ export default function Experience() {
                 <Briefcase size={17} />
               </div>
 
-              <div className="glass-card timeline-card">
+              <Tilt3DCard className="timeline-card" intensity={5}>
                 <div className="timeline-card-header">
                   <div>
                     <h3 className="exp-role">{exp.role}</h3>
@@ -63,7 +64,7 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>

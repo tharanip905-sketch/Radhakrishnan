@@ -10,6 +10,7 @@
   padding: 2rem;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .contact-availability-badge {
@@ -17,13 +18,13 @@
   align-items: center;
   gap: 0.45rem;
   align-self: flex-start;
-  padding: 0.4rem 0.85rem;
+  padding: 0.42rem 0.9rem;
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: #93c5fd;
-  background: rgba(23, 107, 255, 0.14);
-  border: 1px solid rgba(0, 166, 255, 0.36);
+  color: #ffc2cd;
+  background: rgba(139, 0, 0, 0.32);
+  border: 1px solid rgba(255, 23, 68, 0.46);
   margin-bottom: 1.25rem;
 }
 
@@ -68,7 +69,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-muted);
+  color: var(--crimson-soft);
   margin-bottom: 0.15rem;
 }
 
@@ -87,7 +88,7 @@
 }
 
 .detail-link:hover {
-  color: var(--secondary-blue);
+  color: var(--crimson-glow);
 }
 
 .copy-email-btn {
@@ -97,8 +98,8 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(139, 0, 0, 0.25);
+  border: 1px solid rgba(220, 20, 60, 0.35);
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -106,13 +107,14 @@
 
 .copy-email-btn:hover {
   color: #ffffff;
-  border-color: var(--secondary-blue);
+  border-color: var(--crimson-glow);
+  box-shadow: 0 0 12px rgba(255, 23, 68, 0.35);
 }
 
 .contact-social-section {
   margin-top: auto;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(220, 20, 60, 0.22);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -155,8 +157,8 @@
   width: 100%;
   padding: 0.82rem 1rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(16, 16, 16, 0.88);
+  border: 1px solid rgba(220, 20, 60, 0.26);
   color: var(--text-primary);
   font-size: 0.94rem;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
@@ -164,15 +166,15 @@
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #64748b;
+  color: #6b6b6b;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--secondary-blue);
-  background: rgba(23, 107, 255, 0.06);
-  box-shadow: 0 0 0 3px rgba(0, 166, 255, 0.16);
+  border-color: var(--crimson-glow);
+  background: rgba(30, 6, 12, 0.92);
+  box-shadow: 0 0 0 3px rgba(255, 23, 68, 0.2);
 }
 
 .form-group textarea {
@@ -182,7 +184,7 @@
 
 .form-error {
   font-size: 0.78rem;
-  color: #fb7185;
+  color: var(--crimson-glow);
 }
 
 .form-success-banner {
@@ -191,9 +193,9 @@
   gap: 0.65rem;
   padding: 0.9rem 1rem;
   border-radius: 10px;
-  background: rgba(23, 107, 255, 0.14);
-  border: 1px solid rgba(0, 166, 255, 0.4);
-  color: #dbeafe;
+  background: rgba(139, 0, 0, 0.28);
+  border: 1px solid rgba(255, 23, 68, 0.48);
+  color: #ffe4e9;
   font-size: 0.88rem;
 }
 
@@ -206,8 +208,8 @@
 }
 
 .reset-form-btn {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(16, 16, 16, 0.82);
+  border: 1px solid rgba(220, 20, 60, 0.32);
   color: var(--text-secondary);
   padding: 0.82rem 1.2rem;
   border-radius: var(--radius-sm);
@@ -218,7 +220,7 @@
 
 .reset-form-btn:hover {
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--crimson-glow);
 }
 
 @media (max-width: 960px) {
@@ -234,7 +236,7 @@
 
   .contact-info-card,
   .contact-form-card {
-    padding: 1.5rem;
+    padding: 1.45rem;
   }
 
   .contact-submit-btn {

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Award, ShieldCheck, Globe, Gamepad2, FileText, Leaf, Flag } from 'lucide-react';
 import { certificationsData, extracurricularData } from '../data/portfolioData';
+import Tilt3DCard from './Tilt3DCard';
 import './Certifications.css';
 
 const certIcons = [Globe, Gamepad2, FileText, Leaf];
@@ -26,16 +27,18 @@ export default function Certifications() {
           {certificationsData.map((cert, idx) => {
             const Icon = certIcons[idx % certIcons.length];
             return (
-              <motion.article
+              <Tilt3DCard
                 key={cert.title}
-                className={`glass-card cert-card cert-accent-${cert.accent}`}
+                as="article"
+                className="cert-card"
+                intensity={8}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ delay: idx * 0.08, duration: 0.45 }}
               >
                 <div className="cert-card-top">
-                  <div className={`cert-icon icon-${cert.accent}`}>
+                  <div className={`cert-icon ${idx % 2 === 0 ? 'icon-crimson' : 'icon-dark-crimson'}`}>
                     <Icon size={21} />
                   </div>
                   <span className="cert-verified">
@@ -49,13 +52,15 @@ export default function Certifications() {
                 <p className="cert-issuer">
                   Issued by <span>{cert.issuer}</span>
                 </p>
-              </motion.article>
+              </Tilt3DCard>
             );
           })}
         </div>
 
-        <motion.article
-          className="glass-card extracurricular-card"
+        <Tilt3DCard
+          as="article"
+          className="extracurricular-card"
+          intensity={5}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -79,12 +84,12 @@ export default function Certifications() {
 
           <div className="extra-events">
             {extracurricularData.events.map((ev, i) => (
-              <span key={ev} className={`extra-event-pill ${i === 0 ? 'pill-red' : 'pill-blue'}`}>
+              <span key={ev} className={`extra-event-pill ${i === 0 ? 'pill-bright' : 'pill-deep'}`}>
                 {ev}
               </span>
             ))}
           </div>
-        </motion.article>
+        </Tilt3DCard>
       </div>
     </section>
   );

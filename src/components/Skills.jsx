@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Code2, BrainCircuit, Globe, Wrench, Users } from 'lucide-react';
 import { skillsData } from '../data/portfolioData';
+import Tilt3DCard from './Tilt3DCard';
 import './Skills.css';
 
 const categoryIcons = {
@@ -35,49 +36,55 @@ export default function Skills() {
             const isWide = category.id === 'ml-ds' || category.id === 'soft-skills';
 
             return (
-              <motion.article
+              <div
                 key={category.id}
-                className={`glass-card skill-category-card ${isWide ? 'skill-card-wide' : ''} skill-accent-${category.accent}`}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ delay: catIdx * 0.08, duration: 0.5 }}
+                className={isWide ? 'skill-grid-span-2' : ''}
               >
-                <div className="skill-card-header">
-                  <div className={`skill-cat-icon icon-${category.accent}`}>
-                    <Icon size={21} />
+                <Tilt3DCard
+                  as="article"
+                  className="skill-category-card"
+                  intensity={6}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ delay: catIdx * 0.08, duration: 0.5 }}
+                >
+                  <div className="skill-card-header">
+                    <div className={`skill-cat-icon ${catIdx % 2 === 0 ? 'icon-crimson' : 'icon-dark-crimson'}`}>
+                      <Icon size={21} />
+                    </div>
+                    <div>
+                      <span className="skill-cat-subtitle">{category.subtitle}</span>
+                      <h3 className="skill-cat-title">{category.title}</h3>
+                    </div>
                   </div>
-                  <div>
-                    <span className="skill-cat-subtitle">{category.subtitle}</span>
-                    <h3 className="skill-cat-title">{category.title}</h3>
-                  </div>
-                </div>
 
-                <div className="skill-items-list">
-                  {category.skills.map((skill, skillIdx) => (
-                    <motion.div
-                      key={skill.name}
-                      className="skill-chip-card"
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true, amount: 0.1 }}
-                      transition={{ delay: skillIdx * 0.04, duration: 0.35 }}
-                      whileHover={{ y: -2 }}
-                    >
-                      <div className="skill-chip-top">
-                        <span className="skill-chip-name">{skill.name}</span>
-                        <span className="skill-chip-tag">{skill.tag}</span>
-                      </div>
-                      <div className="skill-pulse-track" aria-hidden="true">
-                        <span
-                          className={`skill-pulse-beam beam-${category.accent}`}
-                          style={{ animationDelay: `${skillIdx * 0.35}s` }}
-                        />
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.article>
+                  <div className="skill-items-list">
+                    {category.skills.map((skill, skillIdx) => (
+                      <motion.div
+                        key={skill.name}
+                        className="skill-chip-card"
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ delay: skillIdx * 0.04, duration: 0.35 }}
+                        whileHover={{ y: -3 }}
+                      >
+                        <div className="skill-chip-top">
+                          <span className="skill-chip-name">{skill.name}</span>
+                          <span className="skill-chip-tag">{skill.tag}</span>
+                        </div>
+                        <div className="skill-pulse-track" aria-hidden="true">
+                          <span
+                            className="skill-pulse-beam"
+                            style={{ animationDelay: `${skillIdx * 0.35}s` }}
+                          />
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </Tilt3DCard>
+              </div>
             );
           })}
         </div>

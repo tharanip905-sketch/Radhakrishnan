@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Layers, CheckCircle2, ChevronDown, ChevronUp, Cpu } from 'lucide-react';
+import { Github, Layers, CheckCircle2, ChevronDown, ChevronUp, Cpu, Eye } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
+import Tilt3DCard from './Tilt3DCard';
 import './Projects.css';
 
 export default function Projects() {
@@ -12,7 +13,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section section-alt">
       <div className="container">
         <motion.div
           className="section-header"
@@ -36,9 +37,11 @@ export default function Projects() {
             const isExpanded = expandedId === project.id;
 
             return (
-              <motion.article
+              <Tilt3DCard
                 key={project.id}
-                className={`glass-card project-card project-accent-${project.accent}`}
+                as="article"
+                className="project-card"
+                intensity={7}
                 initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -46,7 +49,7 @@ export default function Projects() {
               >
                 <div className="project-card-top">
                   <span className="project-index">{project.index}</span>
-                  <span className={`project-category badge-${project.accent}`}>
+                  <span className="project-category">
                     <Cpu size={13} />
                     {project.category}
                   </span>
@@ -64,7 +67,7 @@ export default function Projects() {
                   <ul className="workflow-list">
                     {project.workflow.map((step) => (
                       <li key={step} className="workflow-item">
-                        <CheckCircle2 size={15} className={`workflow-check check-${project.accent}`} />
+                        <CheckCircle2 size={15} className="workflow-check" />
                         <span>{step}</span>
                       </li>
                     ))}
@@ -107,26 +110,30 @@ export default function Projects() {
                 </div>
 
                 <div className="project-actions">
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="btn btn-primary"
+                    onClick={() => toggleCaseStudy(project.id)}
+                    aria-expanded={isExpanded}
+                  >
+                    <Eye size={17} />
+                    <span>{isExpanded ? 'Hide Details' : 'View Project'}</span>
+                    {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  </motion.button>
+
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`btn ${project.accent === 'red' ? 'btn-neon-red' : 'btn-neon-blue'}`}
+                    className="btn btn-crimson-glass"
                   >
                     <Github size={17} />
-                    <span>View on GitHub</span>
+                    <span>GitHub</span>
                   </a>
-                  <button
-                    type="button"
-                    className="case-study-toggle-btn"
-                    onClick={() => toggleCaseStudy(project.id)}
-                    aria-expanded={isExpanded}
-                  >
-                    <span>{isExpanded ? 'Hide Case Study' : 'Case Study Details'}</span>
-                    {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                  </button>
                 </div>
-              </motion.article>
+              </Tilt3DCard>
             );
           })}
         </div>

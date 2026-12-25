@@ -4,7 +4,7 @@ import { Menu, X, Terminal, FileDown } from 'lucide-react';
 import { navLinks, personalInfo } from '../data/portfolioData';
 import './Navbar.css';
 
-export default function Navbar({ activeSection, onDownloadResume }) {
+export default function Navbar({ activeSection, onDownloadResume, introDone = true }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -20,7 +20,12 @@ export default function Navbar({ activeSection, onDownloadResume }) {
   };
 
   return (
-    <header className={`navbar-wrapper ${isScrolled ? 'navbar-scrolled' : ''}`}>
+    <motion.header
+      className={`navbar-wrapper ${isScrolled ? 'navbar-scrolled' : ''}`}
+      initial={{ opacity: 0, y: -18 }}
+      animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="container navbar-inner">
         <a href="#home" className="navbar-brand" aria-label="Radhakrishnan V Home">
           <span className="brand-badge">
@@ -113,6 +118,6 @@ export default function Navbar({ activeSection, onDownloadResume }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

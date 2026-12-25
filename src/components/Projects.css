@@ -1,7 +1,7 @@
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem;
+  gap: 1.85rem;
   align-items: start;
 }
 
@@ -10,16 +10,6 @@
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
-}
-
-.project-accent-red:hover {
-  border-color: var(--border-red);
-  box-shadow: var(--glow-red);
-}
-
-.project-accent-blue:hover {
-  border-color: var(--border-blue);
-  box-shadow: var(--glow-blue);
 }
 
 .project-card-top {
@@ -31,37 +21,27 @@
 
 .project-index {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: 2.05rem;
   font-weight: 700;
   line-height: 1;
-  background: var(--grad-accent);
+  background: var(--grad-crimson-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  opacity: 0.9;
 }
 
 .project-category {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.8rem;
+  padding: 0.36rem 0.85rem;
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 500;
-}
-
-.badge-red {
-  background: rgba(220, 20, 60, 0.14);
-  border: 1px solid rgba(220, 20, 60, 0.4);
-  color: #fda4af;
-}
-
-.badge-blue {
-  background: rgba(23, 107, 255, 0.14);
-  border: 1px solid rgba(0, 166, 255, 0.4);
-  color: #93c5fd;
+  font-weight: 600;
+  background: rgba(139, 0, 0, 0.32);
+  border: 1px solid rgba(255, 23, 68, 0.45);
+  color: #ffb3c1;
 }
 
 .project-title {
@@ -87,8 +67,8 @@
 .project-workflow-box {
   padding: 1.1rem 1.15rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(10, 4, 6, 0.75);
+  border: 1px solid rgba(220, 20, 60, 0.24);
 }
 
 .workflow-label {
@@ -99,7 +79,7 @@
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-muted);
+  color: var(--crimson-soft);
   margin-bottom: 0.75rem;
 }
 
@@ -120,14 +100,7 @@
 
 .workflow-check {
   flex-shrink: 0;
-}
-
-.check-red {
-  color: var(--crimson-accent);
-}
-
-.check-blue {
-  color: var(--secondary-blue);
+  color: var(--crimson-glow);
 }
 
 .case-study-drawer {
@@ -137,8 +110,8 @@
 .case-study-inner {
   padding: 1.15rem;
   border-radius: 12px;
-  background: rgba(8, 8, 12, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 4, 6, 0.88);
+  border: 1px solid rgba(255, 23, 68, 0.28);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -149,7 +122,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--secondary-blue);
+  color: var(--crimson-glow);
   margin-bottom: 0.25rem;
 }
 
@@ -171,8 +144,8 @@
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(16, 16, 16, 0.88);
+  border: 1px solid rgba(220, 20, 60, 0.28);
 }
 
 .project-actions {
@@ -183,17 +156,17 @@
   gap: 0.85rem;
   margin-top: 0.35rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid rgba(220, 20, 60, 0.2);
 }
 
 .case-study-toggle-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(16, 16, 16, 0.82);
+  border: 1px solid rgba(220, 20, 60, 0.35);
   color: var(--text-secondary);
-  padding: 0.72rem 1rem;
+  padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
   font-size: 0.86rem;
   font-weight: 500;
@@ -203,8 +176,9 @@
 
 .case-study-toggle-btn:hover {
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--crimson-glow);
+  background: rgba(220, 20, 60, 0.16);
+  box-shadow: 0 0 16px rgba(255, 23, 68, 0.26);
 }
 
 @media (max-width: 960px) {
@@ -213,6 +187,16 @@
   }
 
   .project-card {
-    padding: 1.6rem;
+    padding: 1.45rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-actions .btn {
+    width: 100%;
+  }
+
+  .workflow-list {
+    grid-template-columns: 1fr;
   }
 }

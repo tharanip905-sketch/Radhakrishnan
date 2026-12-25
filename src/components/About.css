@@ -1,22 +1,39 @@
 .about-grid {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
-  gap: 2rem;
+  gap: 2.25rem;
   align-items: start;
 }
 
+.about-layered-stage {
+  position: relative;
+}
+
+.about-depth-backplate {
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border-radius: var(--radius-lg);
+  background: rgba(16, 4, 7, 0.82);
+  border: 1px solid rgba(220, 20, 60, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .about-bio-card {
+  position: relative;
+  z-index: 1;
   padding: 2.25rem;
   overflow: hidden;
 }
 
 .about-bio-accent-line {
-  width: 68px;
+  width: 72px;
   height: 4px;
   border-radius: 999px;
-  background: var(--grad-accent);
+  background: var(--grad-crimson-bar);
   margin-bottom: 1.5rem;
-  box-shadow: 0 0 14px rgba(0, 166, 255, 0.45);
+  box-shadow: 0 0 16px rgba(255, 23, 68, 0.65);
 }
 
 .about-paragraphs {
@@ -27,7 +44,7 @@
 
 .about-paragraph {
   color: var(--text-secondary);
-  font-size: 1.01rem;
+  font-size: 1rem;
   line-height: 1.78;
 }
 
@@ -44,16 +61,6 @@
   padding: 1.15rem 1.25rem;
 }
 
-.about-highlight-card.accent-red:hover {
-  border-color: var(--border-red);
-  box-shadow: var(--glow-red);
-}
-
-.about-highlight-card.accent-blue:hover {
-  border-color: var(--border-blue);
-  box-shadow: var(--glow-blue);
-}
-
 .highlight-icon-box {
   width: 44px;
   height: 44px;
@@ -64,25 +71,13 @@
   flex-shrink: 0;
 }
 
-.icon-red {
-  background: rgba(220, 20, 60, 0.14);
-  border: 1px solid rgba(220, 20, 60, 0.4);
-  color: #ff6b81;
-}
-
-.icon-blue {
-  background: rgba(23, 107, 255, 0.14);
-  border: 1px solid rgba(0, 166, 255, 0.4);
-  color: #60a5fa;
-}
-
 .highlight-label {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--crimson-soft);
   margin-bottom: 0.2rem;
 }
 
@@ -104,7 +99,11 @@
     grid-template-columns: 1fr;
   }
 
+  .about-depth-backplate {
+    display: none;
+  }
+
   .about-bio-card {
-    padding: 1.65rem;
+    padding: 1.6rem;
   }
 }

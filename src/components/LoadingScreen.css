@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(circle at 50% 45%, #120912 0%, #080808 72%);
+  background: radial-gradient(circle at 50% 45%, #1c0409 0%, #050505 72%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,12 +18,13 @@
 
 .loader-emblem {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 98px;
+  height: 98px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 1.4rem;
+  perspective: 600px;
 }
 
 .loader-ring {
@@ -34,26 +35,26 @@
 }
 
 .loader-ring-red {
-  border-top-color: var(--crimson-accent);
-  border-left-color: rgba(220, 20, 60, 0.35);
-  box-shadow: 0 0 22px rgba(220, 20, 60, 0.35);
-  animation: spinRing 1.3s linear infinite;
+  border-top-color: var(--crimson-glow);
+  border-left-color: rgba(220, 20, 60, 0.45);
+  box-shadow: 0 0 26px rgba(255, 23, 68, 0.45);
+  animation: spinRing 1.25s linear infinite;
 }
 
-.loader-ring-blue {
-  inset: 8px;
-  border-bottom-color: var(--secondary-blue);
-  border-right-color: rgba(23, 107, 255, 0.45);
-  box-shadow: 0 0 20px rgba(0, 166, 255, 0.3);
-  animation: spinRingReverse 1.6s linear infinite;
+.loader-ring-inner {
+  inset: 9px;
+  border-bottom-color: var(--crimson-primary);
+  border-right-color: rgba(139, 0, 0, 0.55);
+  box-shadow: 0 0 20px rgba(220, 20, 60, 0.38);
+  animation: spinRingReverse 1.55s linear infinite;
 }
 
 .loader-initials {
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  background: var(--grad-accent);
+  background: var(--grad-crimson-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -61,7 +62,7 @@
 
 .loader-name {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   color: var(--text-primary);
@@ -72,12 +73,12 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 1.35rem;
 }
 
 .loader-bar-track {
-  width: 220px;
+  width: 224px;
   height: 3px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 999px;
@@ -86,8 +87,8 @@
 
 .loader-bar-fill {
   height: 100%;
-  background: var(--grad-accent);
-  box-shadow: 0 0 14px rgba(0, 166, 255, 0.65);
+  background: var(--grad-crimson-bar);
+  box-shadow: 0 0 16px rgba(255, 23, 68, 0.75);
   border-radius: 999px;
 }
 
