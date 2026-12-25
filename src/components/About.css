@@ -10,7 +10,7 @@
 }
 
 .about-header {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .about-layered-stage {
@@ -21,8 +21,8 @@
   position: absolute;
   inset: 12px -12px -12px 12px;
   border-radius: var(--radius-lg);
-  background: rgba(11, 11, 11, 0.88);
-  border: 1px solid rgba(220, 20, 60, 0.28);
+  background: rgba(11, 11, 11, 0.9);
+  border: 1px solid rgba(220, 20, 60, 0.3);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92);
   pointer-events: none;
   z-index: 0;
@@ -31,28 +31,73 @@
 .about-bio-card {
   position: relative;
   z-index: 1;
-  padding: 2.15rem;
   overflow: hidden;
 }
 
-.about-bio-accent-line {
-  width: 72px;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--grad-crimson-bar);
-  margin-bottom: 1.4rem;
-  box-shadow: 0 0 16px rgba(255, 23, 68, 0.65);
+.crt-panel-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.35rem;
+  border-bottom: 1px solid rgba(220, 20, 60, 0.28);
+  background: rgba(11, 11, 11, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.crt-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crt-panel-title svg {
+  color: var(--crimson-glow);
+  flex-shrink: 0;
+}
+
+.crt-panel-status {
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(139, 0, 0, 0.45);
+  border: 1px solid rgba(255, 23, 68, 0.45);
+  color: #ffffff;
+  font-size: 0.65rem;
+  flex-shrink: 0;
 }
 
 .about-paragraphs {
+  padding: 1.5rem 1.45rem 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.25rem;
+}
+
+.about-line-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.about-line-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--crimson-glow);
+  padding-top: 0.25rem;
+  user-select: none;
+  flex-shrink: 0;
 }
 
 .about-paragraph {
   color: var(--text-secondary);
-  font-size: 0.99rem;
+  font-size: 0.97rem;
   line-height: 1.76;
 }
 
@@ -117,7 +162,7 @@
     display: none;
   }
 
-  .about-bio-card {
-    padding: 1.5rem;
+  .about-paragraphs {
+    padding: 1.25rem 1.1rem 1.45rem;
   }
 }

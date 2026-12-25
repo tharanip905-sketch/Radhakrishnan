@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { navLinks, personalInfo } from './data/portfolioData';
 import CRTIntro from './components/CRTIntro';
+import CRTScrollProgress from './components/CRTScrollProgress';
+import CRTSectionTransition from './components/CRTSectionTransition';
 import ParticleBackground from './components/ParticleBackground';
 import Navbar from './components/Navbar';
 import MobileBottomNav from './components/MobileBottomNav';
@@ -97,6 +99,7 @@ export default function App() {
   return (
     <>
       <CRTIntro onComplete={handleIntroComplete} />
+      <CRTScrollProgress />
 
       <div className="ambient-backdrop" aria-hidden="true">
         <motion.div
@@ -124,12 +127,19 @@ export default function App() {
 
       <main>
         <Hero onDownloadResume={handleDownloadResume} introDone={introDone} />
+        <CRTSectionTransition label="01 // ABOUT.SYS" />
         <About />
+        <CRTSectionTransition label="02 // SKILLS.MOD" />
         <Skills />
+        <CRTSectionTransition label="03 // PROJECTS.ML" />
         <Projects />
+        <CRTSectionTransition label="04 // EXPERIENCE.LOG" />
         <Experience />
+        <CRTSectionTransition label="05 // EDUCATION.DB" />
         <Education />
+        <CRTSectionTransition label="06 // CERTS.SIG" />
         <Certifications />
+        <CRTSectionTransition label="07 // UPLINK.SH" />
         <Contact />
       </main>
 

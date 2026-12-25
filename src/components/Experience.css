@@ -43,8 +43,31 @@
   bottom: 0.6rem;
   left: 19px;
   width: 2px;
+  transform-origin: top center;
   background: linear-gradient(180deg, var(--crimson-glow), var(--crimson-primary), transparent);
   box-shadow: 0 0 14px rgba(255, 23, 68, 0.55);
+}
+
+.timeline-crt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(220, 20, 60, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.crt-bar-status {
+  color: var(--crimson-glow);
+  padding: 0.12rem 0.48rem;
+  border-radius: 5px;
+  background: rgba(139, 0, 0, 0.35);
+  border: 1px solid rgba(255, 23, 68, 0.42);
 }
 
 .timeline-entry {

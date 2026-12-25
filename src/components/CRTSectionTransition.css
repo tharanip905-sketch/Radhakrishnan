@@ -1,0 +1,37 @@
+.crt-divider-wrap {
+  position: relative;
+  z-index: 2;
+  padding: 0.4rem 0;
+  overflow: hidden;
+}
+
+.crt-divider-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.crt-divider-beam {
+  flex: 1;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, rgba(220, 20, 60, 0.55), #ff1744);
+  box-shadow: 0 0 10px rgba(255, 23, 68, 0.38);
+}
+
+.crt-divider-beam-right {
+  transform-origin: right center;
+  background: linear-gradient(90deg, #ff1744, rgba(220, 20, 60, 0.55), transparent);
+}
+
+.crt-divider-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--crimson-glow);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(11, 11, 11, 0.9);
+  border: 1px solid rgba(220, 20, 60, 0.38);
+  white-space: nowrap;
+}

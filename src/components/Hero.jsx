@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import Tilt3DCard from './Tilt3DCard';
+import CRTTypewriter from './CRTTypewriter';
 import './Hero.css';
 
 export default function Hero({ onDownloadResume, introDone = true }) {
@@ -26,36 +27,45 @@ export default function Hero({ onDownloadResume, introDone = true }) {
             className="hero-status-pill"
             initial={{ opacity: 0, y: 12 }}
             animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ delay: 0.08, duration: 0.42 }}
+            transition={{ delay: 0.05, duration: 0.4 }}
           >
             <span className="status-pulse-dot" />
             <Sparkles size={14} className="status-sparkle" />
-            <span>Open to Internships &amp; Entry-Level Roles</span>
+            <span>SYS_STATUS: OPEN FOR INTERNSHIPS &amp; ROLES</span>
           </motion.div>
 
           <motion.h1
             className="hero-heading"
-            initial={{ opacity: 0, y: 18 }}
-            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-            transition={{ delay: 0.16, duration: 0.5 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ delay: 0.14, duration: 0.45 }}
           >
-            Hi, I&apos;m <span className="hero-name-highlight">Radhakrishnan V.</span>
+            Hi, I&apos;m{' '}
+            <span className="hero-name-highlight">
+              <CRTTypewriter text="Radhakrishnan V." active={show} speed={38} delay={180} />
+            </span>
           </motion.h1>
 
           <motion.p
             className="hero-role"
-            initial={{ opacity: 0, y: 16 }}
-            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ delay: 0.24, duration: 0.48 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ delay: 0.35, duration: 0.45 }}
           >
-            {personalInfo.role}
+            <CRTTypewriter
+              text={personalInfo.role}
+              active={show}
+              speed={16}
+              delay={750}
+              showCursor={false}
+            />
           </motion.p>
 
           <motion.p
             className="hero-tagline"
-            initial={{ opacity: 0, y: 16 }}
-            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ delay: 0.32, duration: 0.48 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ delay: 0.55, duration: 0.48 }}
           >
             {personalInfo.tagline}
           </motion.p>
@@ -66,7 +76,7 @@ export default function Hero({ onDownloadResume, introDone = true }) {
               className="btn btn-primary"
               initial={{ opacity: 0, y: 14 }}
               animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-              transition={{ delay: 0.4, duration: 0.4 }}
+              transition={{ delay: 0.65, duration: 0.38 }}
             >
               <span>View Projects</span>
               <ArrowRight size={17} />
@@ -77,7 +87,7 @@ export default function Hero({ onDownloadResume, introDone = true }) {
               className="btn btn-crimson-glass"
               initial={{ opacity: 0, y: 14 }}
               animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-              transition={{ delay: 0.5, duration: 0.4 }}
+              transition={{ delay: 0.75, duration: 0.38 }}
             >
               <Download size={17} />
               <span>Download Resume</span>
@@ -87,7 +97,7 @@ export default function Hero({ onDownloadResume, introDone = true }) {
               className="btn btn-crimson-outline"
               initial={{ opacity: 0, y: 14 }}
               animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-              transition={{ delay: 0.6, duration: 0.4 }}
+              transition={{ delay: 0.85, duration: 0.38 }}
             >
               <Mail size={17} />
               <span>Contact Me</span>
@@ -98,9 +108,9 @@ export default function Hero({ onDownloadResume, introDone = true }) {
             className="hero-socials"
             initial={{ opacity: 0 }}
             animate={show ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ delay: 0.68, duration: 0.45 }}
+            transition={{ delay: 0.94, duration: 0.42 }}
           >
-            <span className="hero-socials-label">Connect:</span>
+            <span className="hero-socials-label">Uplink:</span>
             <div className="hero-social-icons">
               <a
                 href={personalInfo.github}
@@ -136,9 +146,9 @@ export default function Hero({ onDownloadResume, introDone = true }) {
 
         <motion.div
           className="hero-visual"
-          initial={{ opacity: 0, scale: 0.94, y: 22 }}
-          animate={show ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.94, y: 22 }}
-          transition={{ delay: 0.28, duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, scale: 0.95, y: 22 }}
+          animate={show ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.95, y: 22 }}
+          transition={{ delay: 0.45, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="dev-hud-container">
             <div className="hud-orbit hud-orbit-primary" aria-hidden="true" />
@@ -158,12 +168,12 @@ export default function Hero({ onDownloadResume, introDone = true }) {
                     <linearGradient id="crimsonAvatarGrad" x1="0" y1="0" x2="1" y2="1">
                       <stop offset="0%" stopColor="#FF1744" />
                       <stop offset="55%" stopColor="#DC143C" />
-                      <stop offset="100%" stopColor="#650015" />
+                      <stop offset="100%" stopColor="#8B0000" />
                     </linearGradient>
                   </defs>
                   <polygon
                     points="32,4 58,18 58,46 32,60 6,46 6,18"
-                    fill="rgba(18,4,8,0.9)"
+                    fill="rgba(18,4,8,0.92)"
                     stroke="url(#crimsonAvatarGrad)"
                     strokeWidth="2.2"
                   />
@@ -192,7 +202,7 @@ export default function Hero({ onDownloadResume, introDone = true }) {
                   B.E. CSE • Paavai College
                 </span>
               </div>
-              <span className="profile-live-chip">RV // 3D</span>
+              <span className="profile-live-chip">RV // CRT</span>
             </motion.div>
 
             <Tilt3DCard className="dev-terminal-card" intensity={9}>

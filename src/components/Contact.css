@@ -24,6 +24,39 @@
   height: 100%;
 }
 
+.contact-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(220, 20, 60, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.contact-term-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+}
+
+.contact-term-title svg {
+  color: var(--crimson-glow);
+}
+
+.contact-term-status {
+  color: var(--crimson-glow);
+  padding: 0.14rem 0.5rem;
+  border-radius: 5px;
+  background: rgba(139, 0, 0, 0.35);
+  border: 1px solid rgba(255, 23, 68, 0.42);
+}
+
+
 .contact-availability-badge {
   display: inline-flex;
   align-items: center;
@@ -160,9 +193,11 @@
 }
 
 .form-group label {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ff8fa3;
 }
 
 .form-group input,

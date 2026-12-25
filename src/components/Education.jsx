@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { GraduationCap, MapPin, Award, Calendar, BookOpen } from 'lucide-react';
 import { educationData } from '../data/portfolioData';
 import Tilt3DCard from './Tilt3DCard';
+import CRTSectionHeader from './CRTSectionHeader';
+import CRTReveal from './CRTReveal';
 import './Education.css';
 
 export default function Education() {
@@ -9,55 +11,54 @@ export default function Education() {
     <section id="education" className="section section-alt">
       <div className="container">
         <div className="split-section-grid">
-          {/* LEFT CONTENT: Education Introduction & Summary */}
-          <motion.div
-            className="split-left-col split-left-sticky"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="section-header edu-header">
-              <span className="section-kicker">Academic Background</span>
-              <h2 className="section-title">
-                Education <span className="gradient-text">Milestones</span>
-              </h2>
-              <p className="section-subtitle">
-                Academic journey across Computer Science and Engineering at Paavai College of
-                Engineering and foundational schooling at Paramveer Hi-Tech Matric Hr. Sec. School.
-              </p>
-            </div>
+          {/* LEFT CONTENT: Terminal Command Heading & Academic Summary */}
+          <div className="split-left-col split-left-sticky">
+            <CRTSectionHeader
+              command="query ./education_records.db"
+              kicker="Academic Background"
+              title="Education"
+              highlight="Milestones"
+              subtitle="Academic journey across Computer Science and Engineering at Paavai College of Engineering and foundational schooling at Paramveer Hi-Tech Matric Hr. Sec. School."
+              className="edu-header"
+            />
 
-            <Tilt3DCard className="edu-summary-card" intensity={6}>
-              <div className="edu-summary-badge">
-                <BookOpen size={14} />
-                <span>Undergraduate Focus</span>
-              </div>
-              <p className="edu-summary-text">
-                B.E. Computer Science and Engineering (2023–2027) • Current CGPA: 7.79 • Strong
-                foundation in programming, algorithms, and applied Machine Learning.
-              </p>
-            </Tilt3DCard>
-          </motion.div>
+            <CRTReveal delay={200}>
+              <Tilt3DCard className="edu-summary-card" intensity={6}>
+                <div className="edu-summary-badge">
+                  <BookOpen size={14} />
+                  <span>RECORDS_INDEXED: 0{educationData.length}</span>
+                </div>
+                <p className="edu-summary-text">
+                  B.E. Computer Science and Engineering (2023–2027) • Current CGPA: 7.79 • Strong
+                  foundation in programming, algorithms, and applied Machine Learning.
+                </p>
+              </Tilt3DCard>
+            </CRTReveal>
+          </div>
 
-          {/* RIGHT CONTENT: Vertical Timeline & Education Cards (Below on Mobile) */}
+          {/* RIGHT CONTENT: Terminal-Style Education Panels (Below on Mobile) */}
           <div className="split-right-col edu-timeline">
-            <div className="edu-rail" aria-hidden="true" />
+            <motion.div
+              className="edu-rail"
+              aria-hidden="true"
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            />
 
             {educationData.map((edu, idx) => (
-              <motion.div
-                key={edu.degree}
-                className="edu-entry"
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ delay: idx * 0.1, duration: 0.5 }}
-              >
+              <CRTReveal key={edu.degree} delay={200 + idx * 110} className="edu-entry">
                 <div className="edu-node" aria-hidden="true">
                   <GraduationCap size={17} />
                 </div>
 
                 <Tilt3DCard className="edu-card" intensity={6}>
+                  <div className="edu-terminal-bar">
+                    <span>[REC_0{idx + 1}] // {edu.period}</span>
+                    <span className="edu-bar-status">{edu.scoreLabel}: {edu.scoreValue}</span>
+                  </div>
+
                   <div className="edu-card-main">
                     <div className="edu-info">
                       <span className="edu-status">{edu.status}</span>
@@ -84,7 +85,7 @@ export default function Education() {
                     </div>
                   </div>
                 </Tilt3DCard>
-              </motion.div>
+              </CRTReveal>
             ))}
           </div>
         </div>

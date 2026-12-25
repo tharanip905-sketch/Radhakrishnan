@@ -156,6 +156,69 @@ textarea {
   line-height: 1.72;
 }
 
+/* CRT Step-by-Step Progressive Scroll Reveal */
+.crt-reveal-block {
+  opacity: 0.08;
+  transform: translateY(18px);
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.crt-reveal-block.crt-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Terminal Command Bar */
+.crt-cmd-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.78rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  background: rgba(11, 11, 11, 0.92);
+  border: 1px solid rgba(220, 20, 60, 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.crt-cmd-prompt {
+  color: var(--crimson-glow);
+  font-weight: 700;
+}
+
+.crt-cmd-text {
+  color: #ffffff;
+}
+
+.crt-inline-cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--crimson-glow);
+  box-shadow: 0 0 8px var(--crimson-glow);
+  animation: crtInlineBlink 0.7s steps(2, end) infinite;
+}
+
+@keyframes crtInlineBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Two-Column Desktop -> Single-Column Mobile Layout Pattern */
 .split-section-grid {
   display: grid;
@@ -472,6 +535,11 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .crt-reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *,

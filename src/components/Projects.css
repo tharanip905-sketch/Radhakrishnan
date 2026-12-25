@@ -54,10 +54,11 @@
 }
 
 .project-index {
-  font-family: var(--font-display);
-  font-size: 2rem;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1;
+  letter-spacing: 0.06em;
   background: var(--grad-crimson-text);
   -webkit-background-clip: text;
   background-clip: text;
